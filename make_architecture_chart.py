@@ -130,21 +130,19 @@ def build_architecture_diagram(out_path: Path) -> None:
     ax.text(
         0.5,
         0.892,
-        "54 Stores × 33 Product Families  •  Strict 6-Fold Expanding Walk-Forward CV  •  Best Kaggle Public LB: 0.38789 RMSLE",
+        "54 Stores × 33 Product Families • Strict 6-Fold Expanding Walk-Forward CV • Best Kaggle Public LB: 0.38429 RMSLE",
         ha="center",
         va="center",
         fontsize=9.8,
         color="#475569",
     )
 
-    # Outer Stage Containers
     stage_y, stage_h = 0.085, 0.745
 
     # Stage 1: Data & Feature Backbone
     draw_box(
         ax, 0.025, stage_y, 0.165, stage_h,
-        "1. DATA & FEATURES",
-        [],
+        "1. DATA & FEATURES", [],
         fc="#f8fafc", ec="#94a3b8", header_fc="#e2e8f0", title_color="#0f172a", title_size=9.5,
     )
     draw_box(
@@ -169,14 +167,13 @@ def build_architecture_diagram(out_path: Path) -> None:
     # Stage 2: Parallel Model Tracks
     draw_box(
         ax, 0.220, stage_y, 0.215, stage_h,
-        "2. PARALLEL MODEL TRACKS",
-        [],
+        "2. PARALLEL MODEL TRACKS", [],
         fc="#f8fafc", ec="#94a3b8", header_fc="#e2e8f0", title_color="#0f172a", title_size=9.5,
     )
     draw_box(
         ax, 0.236, 0.555, 0.183, 0.185,
         "Track A: Global & Resid GBDTs",
-        ["autopilot.py / longautopilot.py", "LightGBM  •  XGBoost GPU  •  CatBoost", "Direct & residual (y − roll28) targets", "Multi-seed + recency decay=450/600"],
+        ["autopilot.py / longautopilot.py", "LightGBM • XGBoost GPU • CatBoost", "Direct & residual (y − roll28) targets", "Multi-seed + recency decay=450/600"],
         fc="#ffffff", ec="#93c5fd", title_color="#1d4ed8", title_size=8.5, body_size=7.3, pad=0.008,
     )
     draw_box(
@@ -188,15 +185,14 @@ def build_architecture_diagram(out_path: Path) -> None:
     draw_box(
         ax, 0.236, 0.115, 0.183, 0.185,
         "Track C: Pure-Y & Hybrid TS",
-        ["pure_ts_models.py / strong_ts_models.py", "AR-Seasonal  •  Fourier Ridge", "IRLS Huber-Fourier  •  ETS-DOW", "Hybrid Ridge (y + promo + holiday)"],
+        ["pure_ts_models.py / strong_ts_models.py", "AR-Seasonal • Fourier Ridge", "IRLS Huber-Fourier • ETS-DOW", "Hybrid Ridge (y + promo + holiday)"],
         fc="#f0fdf4", ec="#86efac", title_color="#166534", title_size=8.5, body_size=7.3, pad=0.008,
     )
 
     # Stage 3: Strict 6-Fold Walk-Forward CV
     draw_box(
         ax, 0.465, stage_y, 0.170, stage_h,
-        "3. 6-FOLD WALK-FORWARD",
-        [],
+        "3. 6-FOLD WALK-FORWARD", [],
         fc="#f8fafc", ec="#94a3b8", header_fc="#e2e8f0", title_color="#0f172a", title_size=9.5,
     )
     folds = [
@@ -212,8 +208,7 @@ def build_architecture_diagram(out_path: Path) -> None:
         ec = "#60a5fa" if code in ("F2", "F3", "F4", "F5", "F6") else "#cbd5e1"
         draw_box(
             ax, 0.480, fy, 0.140, 0.062,
-            f"{code}: {window}",
-            [],
+            f"{code}: {window}", [],
             fc=fc, ec=ec, title_color="#1e293b", title_size=7.4, pad=0.005,
         )
     ax.text(
@@ -225,8 +220,7 @@ def build_architecture_diagram(out_path: Path) -> None:
     # Stage 4: Blending & Diversity Guard
     draw_box(
         ax, 0.665, stage_y, 0.155, stage_h,
-        "4. BLEND & TS CAP",
-        [],
+        "4. BLEND & TS CAP", [],
         fc="#f8fafc", ec="#94a3b8", header_fc="#e2e8f0", title_color="#0f172a", title_size=9.5,
     )
     draw_box(
@@ -238,21 +232,20 @@ def build_architecture_diagram(out_path: Path) -> None:
     draw_box(
         ax, 0.680, 0.285, 0.125, 0.190,
         "Diversity Guard",
-        ["Max 1 model per TS fam", "Total TS share <= 15%", "Prevents clonal collapse", "(fixes 0.39079 regression)"],
+        ["Max 1 model per TS fam", "Total TS share <= 15–18%", "Prevents clonal collapse", "(fixes 0.39079 regression)"],
         fc="#fef2f2", ec="#fca5a5", title_color="#991b1b", title_size=8.4, body_size=7.3, pad=0.008,
     )
     draw_box(
         ax, 0.680, 0.115, 0.125, 0.130,
-        "Effective Split",
-        ["~85% GBDT Anchor", "~15% Diverse TS", "(Hybrid Ridge leads)"],
-        fc="#ffffff", ec="#cbd5e1", title_size=8.4, body_size=7.4, pad=0.008,
+        "Best LB Split",
+        ["~82% GBDT Anchor", "~18% Diverse Pure-Y TS", "(best: 0.38429 LB)"],
+        fc="#ffffff", ec="#cbd5e1", title_size=8.4, body_size=7.3, pad=0.008,
     )
 
     # Stage 5: Calibration & Submission
     draw_box(
         ax, 0.850, stage_y, 0.125, stage_h,
-        "5. CALIBRATE & EXPORT",
-        [],
+        "5. CALIBRATE & EXPORT", [],
         fc="#f8fafc", ec="#94a3b8", header_fc="#e2e8f0", title_color="#0f172a", title_size=9.2,
     )
     draw_box(
@@ -270,7 +263,7 @@ def build_architecture_diagram(out_path: Path) -> None:
     draw_box(
         ax, 0.863, 0.115, 0.099, 0.155,
         "Final Output",
-        ["28,512 test rows", "Kaggle Best:", "0.38789 RMSLE"],
+        ["28,512 test rows", "Kaggle Best:", "0.38429 RMSLE"],
         fc="#dcfce7", ec="#4ade80", title_color="#14532d", title_size=8.6, body_size=7.8, pad=0.007,
     )
 
@@ -289,7 +282,7 @@ def build_architecture_diagram(out_path: Path) -> None:
     ax.text(
         0.5,
         0.032,
-        "Resumable atomic .npz checkpoints  •  Zero SciPy dependency (pure-NumPy FISTA simplex solver)  •  Windows/Drive lock-safe writes",
+        "Resumable atomic .npz checkpoints • Zero SciPy dependency (pure-NumPy FISTA simplex solver) • Windows/Drive lock-safe writes",
         ha="center",
         va="center",
         fontsize=8.4,
@@ -307,10 +300,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Generate docs/architecture.png for store-sales-ai.")
     parser.add_argument("--out", type=Path, default=Path("docs/architecture.png"), help="Output image path")
     args = parser.parse_args()
-    try:
-        build_architecture_diagram(args.out)
-    except Exception as exc:
-        raise RuntimeError(f"Failed to generate architecture diagram: {exc}") from exc
+    build_architecture_diagram(args.out)
 
 
 if __name__ == "__main__":

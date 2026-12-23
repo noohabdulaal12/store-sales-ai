@@ -15,7 +15,7 @@ import numpy as np
 
 def build_chart(out_path: Path) -> None:
     """Create a two-panel figure showing F2..F6 CV and Kaggle LB milestones."""
-    # Exact F2..F6 Clean Open-Store RMSLE results from store-sales-ai runs
+    # F2..F6 Clean Open-Store RMSLE results from store-sales-ai runs
     cv_labels = [
         "Baseline\n(7 GBDT + 5 TS)",
         "ts_autopilot\n(AR clones, 25.5% TS)",
@@ -27,13 +27,14 @@ def build_chart(out_path: Path) -> None:
     cv_uncal = [0.41903, 0.41890, 0.41799, 0.41799, 0.41807, 0.41816]
     cv_cal = [np.nan, 0.41775, 0.41704, 0.41704, 0.41714, 0.41719]
 
-    # Exact Kaggle Public LB scores for store-sales-ai submissions
+    # Kaggle Public LB scores for store-sales-ai submissions
     lb_labels = [
-        "ts_autopilot.csv\n(Clonal AR, 25.5% TS)",
-        "submission_best_8model.csv\n(GBDT + Pure-Y TS)",
+        "ts_autopilot\n(Clonal AR,\n25.5% TS)",
+        "best_8model\n(GBDT +\nPure-Y TS)",
+        "pure_ts_18pct\n(GBDT +\n~18% Pure TS)",
     ]
-    lb_scores = [0.39079, 0.38789]
-    lb_colors = ["#d95f5f", "#2e9f6b"]
+    lb_scores = [0.39079, 0.38789, 0.38429]
+    lb_colors = ["#d95f5f", "#3b82f6", "#16a34a"]
 
     plt.rcParams.update({
         "font.family": "sans-serif",
@@ -45,8 +46,8 @@ def build_chart(out_path: Path) -> None:
 
     fig, (ax1, ax2) = plt.subplots(
         1, 2,
-        figsize=(13.5, 5.4),
-        gridspec_kw={"width_ratios": [2.2, 1.0]},
+        figsize=(14.2, 5.5),
+        gridspec_kw={"width_ratios": [2.0, 1.15]},
         facecolor="#ffffff",
     )
     fig.suptitle(
@@ -74,7 +75,6 @@ def build_chart(out_path: Path) -> None:
         color="#2563eb", alpha=0.92, edgecolor="none", zorder=3,
     )
 
-    # Annotate bar values
     for bar, val in zip(bars_uncal, cv_uncal):
         ax1.text(
             bar.get_x() + bar.get_width() / 2, val + 0.00012,
@@ -91,38 +91,37 @@ def build_chart(out_path: Path) -> None:
     ax1.set_title("Strict Forward-Only F2–F6 Clean RMSLE", fontsize=11.5, fontweight="bold", color="#1e293b", pad=12)
     ax1.set_ylabel("RMSLE (log1p sales)", fontsize=10, color="#334155")
     ax1.set_xticks(x)
-    ax1.set_xticklabels(cv_labels, fontsize=8.5, color="#334155")
+    ax1.set_xticklabels(cv_labels, fontsize=8.3, color="#334155")
     ax1.set_ylim(0.4158, 0.4203)
     ax1.yaxis.grid(True, linestyle="--", alpha=0.45, color="#cbd5e1", zorder=0)
     ax1.legend(loc="upper right", frameon=True, facecolor="#f8fafc", edgecolor="#e2e8f0", fontsize=8.8)
 
     # --- Panel 2: Kaggle Public Leaderboard RMSLE ---
     xl = np.arange(len(lb_labels))
-    lb_bars = ax2.bar(xl, lb_scores, width=0.52, color=lb_colors, alpha=0.92, zorder=3)
+    lb_bars = ax2.bar(xl, lb_scores, width=0.56, color=lb_colors, alpha=0.92, zorder=3)
 
     for bar, val in zip(lb_bars, lb_scores):
         ax2.text(
-            bar.get_x() + bar.get_width() / 2, val + 0.00025,
+            bar.get_x() + bar.get_width() / 2, val + 0.00028,
             f"{val:.5f}", ha="center", va="bottom",
-            fontsize=10, fontweight="bold", color="#0f172a",
+            fontsize=9.6, fontweight="bold", color="#0f172a",
         )
 
-    # Annotate the improvement gap
+    # Annotate total drop from 0.39079 -> 0.38429
     ax2.annotate(
-        "-0.00290",
-        xy=(1, 0.38789), xytext=(0.5, 0.38945),
-        ha="center", va="center", fontsize=9.2, fontweight="bold", color="#166534",
-        arrowprops=dict(arrowstyle="->", color="#166534", lw=1.2),
+        "-0.00650 total",
+        xy=(2, 0.3846), xytext=(1.0, 0.3919),
+        ha="center", va="center", fontsize=8.8, fontweight="bold", color="#166534",
+        arrowprops=dict(arrowstyle="->", color="#166534", lw=1.3, connectionstyle="arc3,rad=0.18"),
     )
 
     ax2.set_title("Kaggle Public Leaderboard", fontsize=11.5, fontweight="bold", color="#1e293b", pad=12)
     ax2.set_ylabel("Public LB RMSLE", fontsize=10, color="#334155")
     ax2.set_xticks(xl)
-    ax2.set_xticklabels(lb_labels, fontsize=8.8, color="#334155")
-    ax2.set_ylim(0.3855, 0.3925)
+    ax2.set_xticklabels(lb_labels, fontsize=8.5, color="#334155")
+    ax2.set_ylim(0.3820, 0.3930)
     ax2.yaxis.grid(True, linestyle="--", alpha=0.45, color="#cbd5e1", zorder=0)
 
-    # Footnote
     fig.text(
         0.5, 0.012,
         "Data: Kaggle Store Sales (Favorita) • 54 stores × 33 families • Expanding 6-fold walk-forward CV",
@@ -140,10 +139,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Generate README progression chart for store-sales-ai.")
     parser.add_argument("--out", type=Path, default=Path("docs/progression.png"), help="Output image path")
     args = parser.parse_args()
-    try:
-        build_chart(args.out)
-    except Exception as exc:
-        raise RuntimeError(f"Failed to generate progression chart: {exc}") from exc
+    build_chart(args.out)
 
 
 if __name__ == "__main__":
