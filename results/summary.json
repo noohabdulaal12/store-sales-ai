@@ -1,114 +1,114 @@
 {
-    "project": "store-sales-ai",
-    "competition": "Store Sales - Time Series Forecasting (Favorita)",
-    "metric": "RMSLE",
-    "validation": {
-        "scheme": "6-fold expanding walk-forward (16-day horizon)",
-        "strict_forward_folds": "F2..F6",
-        "folds": [
-            {
-                "name": "F1_2016_Aug16_31",
-                "start": "2016-08-16",
-                "end": "2016-08-31"
-            },
-            {
-                "name": "F2_2016_Nov16_Dec1",
-                "start": "2016-11-16",
-                "end": "2016-12-01"
-            },
-            {
-                "name": "F3_2017_Feb16_Mar3",
-                "start": "2017-02-16",
-                "end": "2017-03-03"
-            },
-            {
-                "name": "F4_2017_May16_31",
-                "start": "2017-05-16",
-                "end": "2017-05-31"
-            },
-            {
-                "name": "F5_2017_Jul15_30",
-                "start": "2017-07-15",
-                "end": "2017-07-30"
-            },
-            {
-                "name": "F6_2017_Jul31_Aug15",
-                "start": "2017-07-31",
-                "end": "2017-08-15"
-            }
-        ]
+  "project": "store-sales-ai",
+  "competition": "Kaggle Store Sales - Time Series Forecasting",
+  "metric": "RMSLE",
+  "horizon_days": 16,
+  "best_submission": "submission_final_pure_ts_18pct.csv",
+  "best_kaggle_lb": 0.38429,
+  "validation": {
+    "scheme": "6-fold expanding walk-forward (F1..F6), strictly forward-only blending on F2..F6",
+    "folds": [
+      { "fold": "F1", "start": "2016-08-16", "end": "2016-08-31", "regime": "Late-August Sierra back-to-school; sudden store closures" },
+      { "fold": "F2", "start": "2016-11-16", "end": "2016-12-01", "regime": "Pre-holiday ramp" },
+      { "fold": "F3", "start": "2017-02-16", "end": "2017-03-03", "regime": "Election dry-law shock (LIQUOR,WINE,BEER)" },
+      { "fold": "F4", "start": "2017-05-16", "end": "2017-05-31", "regime": "Mid-year payday cycle" },
+      { "fold": "F5", "start": "2017-07-15", "end": "2017-07-30", "regime": "Pre-August baseline" },
+      { "fold": "F6", "start": "2017-07-31", "end": "2017-08-15", "regime": "Closest chronological match to test.csv" }
+    ]
+  },
+  "experiments": [
+    {
+      "name": "baseline_gbdt_plus_existing_ts",
+      "pool": "7 GBDTs + 5 existing TS (PerFam)",
+      "fw_f2_f6_clean_uncal": 0.41903,
+      "fw_f2_f6_raw_uncal": 0.42002,
+      "fw_f2_f6_clean_cal": null,
+      "fw_f2_f6_raw_cal": null,
+      "kaggle_lb": null
     },
-    "best_kaggle_public_lb": {
-        "submission": "submission_best_8model.csv",
-        "rmsle": 0.38789,
-        "notes": "7 GBDTs combined with pure-Y time-series diversity"
+    {
+      "name": "ts_autopilot_unconstrained",
+      "pool": "7 GBDTs + 6 ar_seasonal clones (25.5% TS)",
+      "fw_f2_f6_clean_uncal": 0.41890,
+      "fw_f2_f6_raw_uncal": 0.42009,
+      "fw_f2_f6_clean_cal": 0.41775,
+      "fw_f2_f6_raw_cal": 0.41894,
+      "kaggle_lb": 0.39079,
+      "notes": "Clonal collapse across ar_seasonal h=460-550 over-weighted TS and hurt LB"
     },
-    "experiments": [
-        {
-            "name": "baseline_gbdt_plus_ts",
-            "description": "7 GBDTs + 5 existing TS checkpoints (PerFam Simplex-L2)",
-            "f2_f6_clean_uncal": 0.41903,
-            "f2_f6_raw_uncal": 0.42002
-        },
-        {
-            "name": "ts_autopilot_unconstrained",
-            "description": "7 GBDTs + 6 ar_seasonal clones (25.5% TS share, clonal collapse)",
-            "f2_f6_clean_uncal": 0.41890,
-            "f2_f6_raw_uncal": 0.42009,
-            "f2_f6_clean_cal": 0.41775,
-            "f2_f6_raw_cal": 0.41894,
-            "kaggle_public_lb": 0.39079
-        },
-        {
-            "name": "longautopilot_phase1",
-            "description": "7 GBDTs + 5 diverse TS (max 1/family, 15% TS cap)",
-            "f2_f6_clean_uncal": 0.41799,
-            "f2_f6_raw_uncal": 0.41847,
-            "f2_f6_clean_cal": 0.41704,
-            "f2_f6_raw_cal": 0.41752,
-            "test_mean_log1p": 3.6051,
-            "test_max_sales": 14703.1,
-            "test_zeros": 2009
-        },
-        {
-            "name": "longautopilot_plus_lgb_l2_deep_s42",
-            "description": "8 GBDTs + 5 diverse TS (max 1/family, 15% TS cap)",
-            "f2_f6_clean_uncal": 0.41799,
-            "f2_f6_raw_uncal": 0.41833,
-            "f2_f6_clean_cal": 0.41704,
-            "f2_f6_raw_cal": 0.41740,
-            "test_mean_log1p": 3.6049,
-            "test_max_sales": 14713.8,
-            "test_zeros": 2009
-        },
-        {
-            "name": "longautopilot_plus_lgb_l2_deep_d450",
-            "description": "9 GBDTs + 5 diverse TS (max 1/family, 15% TS cap)",
-            "f2_f6_clean_uncal": 0.41807,
-            "f2_f6_raw_uncal": 0.41833,
-            "f2_f6_clean_cal": 0.41714,
-            "f2_f6_raw_cal": 0.41741,
-            "test_mean_log1p": 3.6052,
-            "test_max_sales": 14731.9,
-            "test_zeros": 2009
-        },
-        {
-            "name": "longautopilot_plus_xgb_l2_d7_resid",
-            "description": "10 GBDTs + 5 diverse TS (max 1/family, 15% TS cap)",
-            "f2_f6_clean_uncal": 0.41816,
-            "f2_f6_raw_uncal": 0.41834,
-            "f2_f6_clean_cal": 0.41719,
-            "f2_f6_raw_cal": 0.41738,
-            "test_mean_log1p": 3.6052,
-            "test_max_sales": 14757.3,
-            "test_zeros": 2009
-        }
-    ],
-    "calibration": {
-        "form": "LogAdd",
-        "group": "fam_promo",
-        "memory": "expanding",
-        "lam": 200.0,
-        "l1": 0.03
+    {
+      "name": "submission_best_8model.csv",
+      "pool": "7 GBDTs + pure-y TS diversity",
+      "fw_f2_f6_clean_uncal": null,
+      "fw_f2_f6_raw_uncal": null,
+      "fw_f2_f6_clean_cal": null,
+      "fw_f2_f6_raw_cal": null,
+      "kaggle_lb": 0.38789
+    },
+    {
+      "name": "longautopilot_phase1",
+      "pool": "7 GBDTs + 5 diverse TS (1/fam, 15% cap)",
+      "fw_f2_f6_clean_uncal": 0.41799,
+      "fw_f2_f6_raw_uncal": 0.41847,
+      "fw_f2_f6_clean_cal": 0.41704,
+      "fw_f2_f6_raw_cal": 0.41752,
+      "kaggle_lb": null,
+      "test_mean_log": 3.6051,
+      "test_max_sales": 14703.1,
+      "test_zeros": 2009
+    },
+    {
+      "name": "longautopilot_lgb_l2_deep_s42",
+      "pool": "8 GBDTs + 5 diverse TS (1/fam, 15% cap)",
+      "fw_f2_f6_clean_uncal": 0.41799,
+      "fw_f2_f6_raw_uncal": 0.41833,
+      "fw_f2_f6_clean_cal": 0.41704,
+      "fw_f2_f6_raw_cal": 0.41740,
+      "kaggle_lb": null,
+      "test_mean_log": 3.6049,
+      "test_max_sales": 14713.8,
+      "test_zeros": 2009
+    },
+    {
+      "name": "longautopilot_lgb_l2_deep_d450",
+      "pool": "9 GBDTs + 5 diverse TS (1/fam, 15% cap)",
+      "fw_f2_f6_clean_uncal": 0.41807,
+      "fw_f2_f6_raw_uncal": 0.41833,
+      "fw_f2_f6_clean_cal": 0.41714,
+      "fw_f2_f6_raw_cal": 0.41741,
+      "kaggle_lb": null,
+      "test_mean_log": 3.6052,
+      "test_max_sales": 14731.9,
+      "test_zeros": 2009
+    },
+    {
+      "name": "longautopilot_xgb_l2_d7_resid",
+      "pool": "10 GBDTs + 5 diverse TS (1/fam, 15% cap)",
+      "fw_f2_f6_clean_uncal": 0.41816,
+      "fw_f2_f6_raw_uncal": 0.41834,
+      "fw_f2_f6_clean_cal": 0.41719,
+      "fw_f2_f6_raw_cal": 0.41738,
+      "kaggle_lb": null,
+      "test_mean_log": 3.6052,
+      "test_max_sales": 14757.3,
+      "test_zeros": 2009
+    },
+    {
+      "name": "submission_final_pure_ts_18pct.csv",
+      "pool": "GBDTs + diverse pure-y TS (~18% share)",
+      "fw_f2_f6_clean_uncal": null,
+      "fw_f2_f6_raw_uncal": null,
+      "fw_f2_f6_clean_cal": null,
+      "fw_f2_f6_raw_cal": null,
+      "kaggle_lb": 0.38429,
+      "notes": "Best public leaderboard score (-0.00360 vs submission_best_8model.csv)"
     }
+  ],
+  "calibration": {
+    "form": "LogAdd",
+    "group": "fam_promo",
+    "memory": "expanding",
+    "lam": 200.0,
+    "l1": 0.03
+  }
 }

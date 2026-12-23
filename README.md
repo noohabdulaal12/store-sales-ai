@@ -2,7 +2,7 @@
 
 Time-series demand forecasting pipeline for Kaggle's **Store Sales — Time Series Forecasting** competition (54 stores × 33 product families across Ecuador, 16-day forecast horizon, evaluated on **RMSLE**).
 
-**Best Kaggle Public Leaderboard Score:** **`0.38789` RMSLE** (`submission_best_8model.csv`)
+**Best Kaggle Public Leaderboard Score:** **`0.38429` RMSLE** (`submission_final_pure_ts_18pct.csv`)
 
 ---
 
@@ -30,7 +30,7 @@ Causal Feature Backbone (60 features, pre-opening store filter, >=16d lags)
    │     Fourier Ridge, IRLS Huber-Fourier, AR-Seasonal, Damped ETS-DOW, Hybrid Ridge
    │
    ▼
-Strict Forward-Only Blending (Per-Family Simplex-L2, 1 model/TS-family, ≤15% TS cap)
+Strict Forward-Only Blending (Per-Family Simplex-L2, 1 model/TS-family, ≤15–18% TS cap)
    │
    ▼
 Causal Gap Calibration (calibrate.py — ElasticNet LogAdd, fam_promo, expanding)
