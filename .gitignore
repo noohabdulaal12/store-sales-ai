@@ -1,0 +1,11 @@
+data/
+outputs_v4/
+outputs_v4_1/
+__pycache__/
+catboost_info/
+*.pkl
+*.npz
+*.tmp
+*.bin
+*.pyc
+latest-output.txt

@@ -1,0 +1,8 @@
+I have an idea, we can take early sales prediction gaps (for example, on average actual sales are 1.2x the prediction)
+and use them to make better predictions in the next fold. We can try a simple multiplier, or an addition, or both together.
+We can also combine this with data classes like based on product family or store_nbr.
+
+Another one of my ideas is to graph X and Y together and check the correlation in 2D at least to check for the average 
+mathematical relationship between them. Some functions might work well on average, but fail to accurately predict for certain 
+product families or stores, we can solve this by creating new features for those specific classes.
+
