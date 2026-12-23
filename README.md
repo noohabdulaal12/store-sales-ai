@@ -10,6 +10,10 @@ Time-series demand forecasting pipeline for Kaggle's **Store Sales — Time Seri
 
 Rather than relying on a single tuned model, this project combines **three GBDT libraries** (`LightGBM`, `XGBoost`, `CatBoost`), **per-family specialist models**, **pure time-series models (sales history `y` only)**, and **causal post-hoc gap calibration**—all validated on a strict **6-fold expanding walk-forward split (`F1..F6`)** aligned to the 16-day test horizon.
 
+![Architecture](docs/architecture.png)
+
+![Progression](docs/progression.png)
+
 ```text
 data/*.csv (train, test, stores, oil, holidays_events, transactions)
    │
